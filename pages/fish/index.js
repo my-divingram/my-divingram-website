@@ -45,6 +45,22 @@ function Home({data_fish, data_fish_slider, data_num, data_num_ja, allFishList})
     const [isInitialized, setIsInitialized] = useState(false);
     const [regionFilter, setRegionFilter] = useState(null);
     const [selectedHabitats, setSelectedHabitats] = useState([]);
+    const [popularFish, setPopularFish] = useState([]);
+
+    useEffect(() => {
+        const fetchPopularFish = async () => {
+            try {
+                const res = await fetch("/api/popular-fish");
+                if (!res.ok) {
+                    throw new Error(`Failed to fetch fish ranking: ${res.status}`);
+                }
+                setPopularFish(await res.json());
+            } catch (error) {
+                console.error(error);
+            }
+        };
+        fetchPopularFish();
+    }, []);
 
     // マウント時にURLからStateを復元
     useEffect(() => {
@@ -156,12 +172,12 @@ function Home({data_fish, data_fish_slider, data_num, data_num_ja, allFishList})
         "@type": "BreadcrumbList",
         "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "TOP", "item": "https://www.my-divingram.com" },
-            { "@type": "ListItem", "position": 2, "name": "僕らむの魚図鑑", "item": "https://www.my-divingram.com/fish" }
+            { "@type": "ListItem", "position": 2, "name": "風裏の魚図鑑", "item": "https://www.my-divingram.com/fish" }
         ]
     };
 
     return (
-        <Layout title="僕らむの魚図鑑" description={description} url="https://www.my-divingram.com/fish" imageUrl="https://www.my-divingram.com/img/logo/favicon_small.jpg">
+        <Layout title="風裏の魚図鑑" description={description} url="https://www.my-divingram.com/fish" imageUrl="https://www.my-divingram.com/img/logo/favicon_small.jpg">
             <Head>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
             </Head>
@@ -174,8 +190,10 @@ function Home({data_fish, data_fish_slider, data_num, data_num_ja, allFishList})
                     data_num_ja={data_num_ja}
                     data_fish={data_fish}
                     allFishList={allFishList}
+                    popularFish={popularFish}
                     showSearch={true}
                     showIndex={true}
+                    showRecentUpdatesButton={true}
                     regionFilter={regionFilter}
                     toggleRegion={toggleRegion}
                     selectedHabitats={selectedHabitats}

@@ -9,7 +9,7 @@ import { AutoScroll } from "@splidejs/splide-extension-auto-scroll";
 import YouTube from "react-youtube";
 // import { Timeline } from "react-twitter-widgets"
 import { getOptimizedMicroCMSImage } from "/libs/utils";
-import { useState, useMemo, useEffect } from "react";
+import { useState } from "react";
 
 // SSG
 export const getStaticProps = async() => {
@@ -34,31 +34,12 @@ function Home({data_fish, data_blog}) {
     const [formStatus, setFormStatus] = useState('idle');
     const [isContactOpen, setIsContactOpen] = useState(false);
 
-    // ▼ 人気の魚データ用ステート
-    const [popularFish, setPopularFish] = useState([]);
-
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "僕のだいびんぐらむ",
         "url": "https://www.my-divingram.com/"
     };
-
-    // ▼ APIからデータを取得
-    useEffect(() => {
-        const fetchPopularFish = async () => {
-            try {
-                const res = await fetch('/api/popular-fish');
-                if (res.ok) {
-                    const data = await res.json();
-                    setPopularFish(data);
-                }
-            } catch (error) {
-                console.error(error);
-            }
-        };
-        fetchPopularFish();
-    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -126,7 +107,7 @@ function Home({data_fish, data_blog}) {
                         <SplideSlide key={data.id}>
                             <div className="hover:opacity-80">
                                 <Link href={`/fish/${data.class}/${data.latinName}`.replaceAll(" ", "_")}>
-                                    <Image src={getOptimizedMicroCMSImage(data.thumbImg.url, 300)} alt={data.japaneseName} width={300} height={200} style={{objectFit:"contain"}} unoptimized={true} priority={true}/>
+                                    <Image src={data.thumbImg.url.startsWith("/") ? data.thumbImg.url : getOptimizedMicroCMSImage(data.thumbImg.url, 300)} alt={data.japaneseName} width={300} height={200} style={{objectFit:"contain"}} unoptimized={true} priority={true}/>
                                     <h2 className="pt-3 pb-5 text-xs md:text-sm text-center text-gray-700 font-medium">{data.japaneseName}</h2>
                                 </Link>
                             </div>
@@ -134,7 +115,7 @@ function Home({data_fish, data_blog}) {
                     ))}
                 </Splide>
 
-                {popularFish.length > 0 && (
+                {/* {popularFish.length > 0 && (
                     <div className="pt-10 mb-8">
                         <h1 className="text-xl md:text-2xl text-center text-sky-800 font-black mb-2">TREND</h1>
                         <p className="text-xs text-center text-gray-500 mb-6 tracking-wider">本日のアクセスランキング</p>
@@ -189,7 +170,7 @@ function Home({data_fish, data_blog}) {
                             })}
                         </div>
                     </div>
-                )}
+                )} */}
 
                 <h1 className="pt-10 mb-2 text-xl md:text-2xl text-center text-sky-800 font-black">水中生物図鑑</h1>
                 <p className="text-xs text-center text-gray-500 mb-8 tracking-wider">海や河川で出会った生き物たち</p>
@@ -198,7 +179,7 @@ function Home({data_fish, data_blog}) {
                     <div className="pb-2 px-10 md:px-0 flex justify-center items-center hover:opacity-80">
                         <Link href="fish">
                             <Image src="/img/book/fish.jpeg" alt="fish" width={360} height={240} style={{objectFit:"contain"}}/>
-                            <h2 className="py-3 text-lg md:text-xl text-center text-gray-700 font-medium">僕らむの魚図鑑</h2>
+                            <h2 className="py-3 text-lg md:text-xl text-center text-gray-700 font-medium">風裏の魚図鑑</h2>
                         </Link>
                     </div>
                     {/* <div className="pb-2 px-10 md:px-0 flex justify-center items-center hover:opacity-80">

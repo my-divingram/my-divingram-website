@@ -77,7 +77,7 @@ export const getStaticPaths = async () => {
 };
 
 export default function CategoryPage({ pageData, categoryInfo, data_num, classParam }) {
-    const title = `${categoryInfo.name} | 僕らむの魚図鑑`;
+    const title = `${categoryInfo.name} | 風裏の魚図鑑`;
     const description = `${categoryInfo.name}の一覧です`;
     const url = `https://www.my-divingram.com/fish/${classParam}`;
     const imageUrl = categoryInfo.img
@@ -234,7 +234,7 @@ export default function CategoryPage({ pageData, categoryInfo, data_num, classPa
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "僕らむの魚図鑑",
+                "name": "風裏の魚図鑑",
                 "item": `${baseUrl}/fish`
             },
             {

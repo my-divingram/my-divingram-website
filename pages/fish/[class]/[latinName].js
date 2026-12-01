@@ -60,7 +60,7 @@ export const getStaticPaths = async() => {
 };
 
 export default function IndividualPage({pagedata}){
-    const title = `${pagedata.japaneseName} | 僕らむの魚図鑑`
+    const title = `${pagedata.japaneseName} | 風裏の魚図鑑`
     const description = `【ダイビング】${pagedata.japaneseName}（${pagedata.latinName}）の水中写真です。近似種との見分け方や生息域、生息水深などをダイビングで撮影した生態写真とともに紹介しています。`
     const url = `https://www.my-divingram.com/fish/${pagedata.class}/${pagedata.latinName}`.replaceAll(" ", "_")
 
@@ -91,7 +91,7 @@ export default function IndividualPage({pagedata}){
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "僕らむの魚図鑑",
+                "name": "風裏の魚図鑑",
                 "item": `${baseUrl}/fish`
             },
             {

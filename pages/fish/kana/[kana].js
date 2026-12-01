@@ -186,7 +186,7 @@ export default function KanaList({
     }, [kanaData, regionFilter, selectedHabitats]);
 
     return (
-        <Layout title="僕らむの魚図鑑" description={description} url={url} imageUrl="https://www.my-divingram.com/img/logo/favicon_small.jpg">
+        <Layout title="風裏の魚図鑑" description={description} url={url} imageUrl="https://www.my-divingram.com/img/logo/favicon_small.jpg">
             <div className="px-3 md:px-20 font-sans">
                 <Head>
                     <meta name="robots" content="noindex" />

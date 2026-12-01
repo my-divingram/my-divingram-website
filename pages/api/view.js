@@ -26,9 +26,8 @@ export default async function handler(req, res) {
     // 1. 今日のランキングにカウントアップ
     await redis.zincrby(rankingKey, 1, path);
 
-    // 2. 古いデータを残さないよう、このランキングデータの寿命を「3日」に設定
-    // (今日が終わっても、念のため少しの間は残しておき、その後自動削除)
-    await redis.expire(rankingKey, 60 * 60 * 24 * 3);
+    // 2. 過去7日間の集計に使うため、ランキングデータを8日間保持
+    await redis.expire(rankingKey, 60 * 60 * 24 * 8);
 
     // 3. 和名の保存 (辞書データはずっと消えない場所に保存)
     if (japaneseName) {
