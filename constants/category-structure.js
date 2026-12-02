@@ -1642,6 +1642,12 @@ export const categoryStructure = {
             ]
         },
         {
+            familyName: "カタクチイワシ科", // 505
+            genusName: [
+                { key: "カタクチイワシ属", displayName: "カタクチイワシ属 (Engraulis)" },
+            ]
+        },
+        {
             familyName: "ミズウオ科", // 896
             genusName: [
                 { key: "ミズウオ属", displayName: "ミズウオ属 (Alepisaurus)" },
