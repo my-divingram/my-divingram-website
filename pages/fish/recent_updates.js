@@ -250,7 +250,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                     {selectedChartPoint.month}
                                 </h2>
                             </div>
-                            <span className="shrink-0 rounded-full bg-sky-700 px-3 py-1.5 text-sm font-semibold text-white">
+                            <span className="shrink-0 rounded-full bg-sky-700 px-3 py-1.5 text-xs md:text-sm font-semibold text-white">
                                 新規掲載 {selectedChartPoint.fish.length}種
                             </span>
                         </div>
@@ -262,7 +262,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                     <Link
                                         key={fish.id}
                                         href={`/fish/${fish.class}/${fish.latinName}`.replaceAll(" ", "_")}
-                                        className="group relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                                        className="group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
                                     >
                                         {fish.isOversea && (
                                             <div className="absolute right-0 top-0 z-10 w-[30%] max-w-[60px] bg-gray-800/50 shadow-sm">
@@ -283,7 +283,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                                 </div>
                                             </div>
                                         )}
-                                        <div className="overflow-hidden rounded-lg bg-slate-50">
+                                        <div className="overflow-hidden bg-slate-50">
                                             {fish.thumbImg?.url && (
                                                 <Image
                                                     src={fish.thumbImg.url.startsWith("/") ? fish.thumbImg.url : getOptimizedMicroCMSImage(fish.thumbImg.url, 300)}
@@ -316,7 +316,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                 <span className="h-8 w-1 shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
                                 <h2 className="text-lg font-bold text-sky-800 md:text-xl">{monthData.month}</h2>
                             </div>
-                            <span className="shrink-0 rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-700">
+                            <span className="shrink-0 rounded-full bg-sky-50 px-3 py-1.5 text-xs md:text-sm font-semibold text-sky-700">
                                 更新 {monthData.count}種
                             </span>
                         </div>
@@ -325,7 +325,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                 <Link
                                     key={data.id}
                                     href={`/fish/${data.class}/${data.latinName}`.replaceAll(" ", "_")}
-                                    className="group relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                                    className="group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
                                 >
                                     {data.isOversea && (
                                         <div className="absolute right-0 top-0 z-10 w-[30%] max-w-[60px] bg-gray-800/50 shadow-sm">
@@ -346,7 +346,7 @@ function Home({monthsData, data_fish_slider, data_num, data_num_ja, chartMonths}
                                             </div>
                                         </div>
                                     )}
-                                    <div className="overflow-hidden rounded-lg bg-slate-50">
+                                    <div className="overflow-hidden bg-slate-50">
                                         <Image
                                             src={data.thumbImg.url.startsWith("/") ? data.thumbImg.url : getOptimizedMicroCMSImage(data.thumbImg.url, 300)}
                                             alt={data.japaneseName}
