@@ -1160,6 +1160,12 @@ export const categoryStructure = {
             ]
         },
         {
+            familyName: "ワニギス科",
+            genusName: [
+                { key: "ワニギス属", displayName: "ワニギス属 (Champsodon)" },
+            ]
+        },
+        {
             familyName: "ミシマオコゼ科",
             genusName: [
                 { key: "ミシマオコゼ属", displayName: "ミシマオコゼ属 (Uranoscopus)" },
