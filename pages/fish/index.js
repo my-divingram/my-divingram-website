@@ -45,7 +45,7 @@ function Home({data_fish, data_fish_slider, data_num, data_num_ja, allFishList})
     const [isInitialized, setIsInitialized] = useState(false);
     const [regionFilter, setRegionFilter] = useState(null);
     const [selectedHabitats, setSelectedHabitats] = useState([]);
-    const [popularFish, setPopularFish] = useState([]);
+    const [popularFish, setPopularFish] = useState(null);
 
     useEffect(() => {
         const fetchPopularFish = async () => {

@@ -36,6 +36,8 @@ export default function FishPageHeader({
     filteredCount,
     showRecentUpdatesButton = false
 }) {
+    const isPopularFishSlider = Array.isArray(popularFish);
+
     const getQueryObj = () => {
         const query = {};
         if (regionFilter && regionFilter !== 'all') query.region = regionFilter;
@@ -46,12 +48,16 @@ export default function FishPageHeader({
     return (
         <>
             <h1 className="pt-10 pb-5 text-xl md:text-2xl text-center text-sky-800 font-black">風裏の魚図鑑</h1>
-            {popularFish !== undefined && (
+            {isPopularFishSlider && (
                 <p className="text-xs text-center text-gray-500 mb-4 tracking-wider">今週のアクセスランキング</p>
             )}
 
-            <Splide options={{type:"loop", gap:"24px", drag:"free", perPage:10, breakpoints:{640:{perPage:3}}, autoScroll:{pauseOnHover:true, pauseOnFocus:false, rewind:false, speed:0.3}}} extensions={{AutoScroll}}>
-                {popularFish !== undefined
+            <Splide
+                key={isPopularFishSlider ? "popular-fish" : "spotlight-fish"}
+                options={{type:"loop", start:0, gap:"24px", drag:"free", perPage:10, breakpoints:{640:{perPage:3}}, autoScroll:{pauseOnHover:true, pauseOnFocus:false, rewind:false, speed:0.3}}}
+                extensions={{AutoScroll}}
+            >
+                {isPopularFishSlider
                     ? popularFish.map((fish, index) => {
                         const rank = index + 1;
                         let badgeColor = "bg-white/80 text-gray-500 border-gray-100";
