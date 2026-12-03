@@ -55,7 +55,7 @@ export default function Layout({children, title, description, url, imageUrl, bg_
             </main>
             <footer className={`pt-6 pb-2 ${bg_color_to}`}>
                 <div className="flex justify-center items-center space-x-3">
-                    <p className="text-xs text-gray-700 text-center">© 2023 僕のだいびんぐらむ.</p>
+                    <p className="text-xs text-gray-700 text-center">© 2023 僕のだいびんぐらむ. All Rights Reserved.</p>
                     <Scroll to="header" smooth={true} duration={600}>
                         <Image src="/img/logo/ornate.png" alt="ornate" width={100} height={100} style={{objectFit:"contain"}}/>
                     </Scroll>
